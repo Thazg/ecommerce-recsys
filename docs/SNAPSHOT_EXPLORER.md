@@ -28,6 +28,8 @@ does not support the required JSON fetch and integrity check.
   1,000-item full-hybrid candidate pool.
 - Display Top-5/10/20 prefixes without changing model output.
 - Expand a product to inspect its fused-pool position and contributing source ranks.
+- Follow the selected item's sources in the retrieval-evidence panel. Changing
+  profile, ordering or Top-K resets this panel to the first displayed item.
 - Inspect model version, historical cutoff and manifest digest; download example data.
 
 First visits use recent popularity only. The interface does not simulate history
@@ -79,8 +81,14 @@ downloadable data. This digest detects inconsistent content; it is not a signatu
 against someone able to replace both page and data. A static host still observes
 ordinary HTTP connection metadata; no hosting privacy guarantee is inferred.
 
-The [released presentation record](../benchmarks/demo/showcase_presentation_validation_v1.json)
-pins the deployed public files, export identity and original documentation. The
+The [redesigned presentation record](../benchmarks/demo/showcase_recolens_ui_validation_v1.json)
+pins the charcoal/mint interface, unchanged export and local browser checks.
+This source update does not publish a new Vercel deployment. The seven-file
+static inventory, same-origin policy and anonymous profile contract remain
+unchanged. Native selectors, keyboard-operable source disclosures, visible focus
+indicators and a reduced-motion preference accompany the responsive layout.
+The [original presentation record](../benchmarks/demo/showcase_presentation_validation_v1.json)
+keeps the earlier public files, export identity and original documentation. The
 [original validation](../benchmarks/demo/showcase_validation_v1.json) retains
 sealed-trace checks and original interface identity. These receipts keep their
 historical documentation fingerprints. The current

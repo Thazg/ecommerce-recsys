@@ -54,7 +54,7 @@ python scripts/verify_project_documentation.py
 ```
 
 It validates the explicit
-[documentation inventory](../benchmarks/release/documentation_inventory_ranking_badge_v1.json),
+[documentation inventory](../benchmarks/release/documentation_inventory_recolens_ui_v1.json),
 local Markdown links and heading fragments, pinned historical JSON bytes and the
 seven released static assets. External links are counted, not fetched. The
 verifier never runs commands copied from Markdown. It rejects unknown static
@@ -62,14 +62,14 @@ files, symlinks, unsafe paths, duplicate JSON keys and nonfinite numbers.
 
 README links and images are checked in both Markdown and explicit HTML. The
 locally stored badge SVGs and RecoMe screenshot have separate raw-byte pins;
-they do not alter the frozen seven-file RecoLens deployment. The CI badge links
+they are independent of the seven-file RecoLens presentation. The CI badge links
 to GitHub Actions and labels the automation provider, rather than declaring a
 fixed passing status.
 
 To compare against the completed documentation record:
 
 ```sh
-python scripts/verify_project_documentation.py --check benchmarks/release/project_documentation_ranking_badge_validation_v1.json
+python scripts/verify_project_documentation.py --check benchmarks/release/project_documentation_recolens_ui_validation_v1.json
 ```
 
 After an intentional source or documentation change, write a new record using

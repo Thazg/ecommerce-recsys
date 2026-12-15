@@ -16,10 +16,24 @@ const element = (tag, text, className) => {
 };
 let data;
 
+function inspect(item, selected) {
+  byId('products').querySelectorAll('details').forEach(details => {
+    details.toggleAttribute('data-selected', details === selected);
+  });
+  byId('inspector-item').textContent = item.item_id;
+  byId('source-list').replaceChildren(...item.sources.map(source => {
+    const entry = element('div', '', 'source-entry');
+    entry.append(element('dt', SOURCES[source.source]), element('dd', `Rank ${source.rank}`));
+    return entry;
+  }));
+}
+
 function render() {
   const profile = data.profiles.find(profile => profile.id === byId('profile').value);
   const order = byId('ordering').value;
   const output = selectOutput(profile, order, Number(byId('limit').value));
+  byId('profile-heading').textContent = profile.cohort === 'warm' ? 'Returning visitor' : 'First visit';
+  byId('policy-name').textContent = profile.route;
   byId('profile-summary').textContent = profile.cohort === 'warm'
     ? 'A returning user from the sealed reference sample. The alias hides the original user ID.'
     : 'An explicit empty-history context. Every first visit uses this same cold route.';
@@ -37,17 +51,23 @@ function render() {
     const expand = element('span', '+', 'expand');
     expand.setAttribute('aria-hidden', 'true');
     summary.append(element('span', String(index + 1).padStart(2, '0'), 'rank'),
-      element('span', `Item ${item.item_id}`, 'item-title'),
-      element('span', item.category_id === null ? 'Category unknown' : `Category ${item.category_id}`, 'category'), expand);
+      element('span', item.item_id, 'item-title'),
+      element('span', item.category_id === null ? 'Unknown' : item.category_id, 'category'),
+      element('span', String(item.retrieval_rank), 'retrieval-rank'), expand);
+    summary.setAttribute('aria-label', `Rank ${index + 1}, item ${item.item_id}, ${item.category_id === null ? 'category unknown' : `category ${item.category_id}`}, retrieval pool rank ${item.retrieval_rank}. Inspect source evidence`);
     const evidence = element('div', '', 'evidence');
     evidence.append(element('p', `Position in the retrieval pool: ${item.retrieval_rank}. Source-list ranks:`));
     const list = element('ul', '');
     item.sources.forEach(source => list.append(element('li', `${SOURCES[source.source]} · rank ${source.rank}`)));
     evidence.append(list);
     details.append(summary, evidence);
+    details.addEventListener('toggle', () => {
+      if (details.isConnected && details.open) inspect(item, details);
+    });
     row.append(details); fragment.append(row);
   });
   byId('products').replaceChildren(fragment);
+  inspect(output[0], byId('products').querySelector('details'));
 }
 
 function changeProfile() {

@@ -10,6 +10,12 @@ records deployment identity, file hashes and the checks below.
 Subsequent releases receive separate verification records in the
 [demo evidence directory](../benchmarks/demo/).
 
+The current charcoal/mint RecoLens source has a separate
+[local presentation verification](../benchmarks/demo/showcase_recolens_ui_validation_v1.json).
+It preserves the same seven-file upload inventory and model export. A Git merge
+does not publish this redesign: automatic Git deployments remain disabled, and
+hosted verification still belongs to an explicit subsequent static deployment.
+
 The hosted application consists of seven frontend/data files. Recommendations
 are precomputed outputs from the unchanged model snapshot; no Python inference,
 model weights, API service, user lookup, database or runtime secret is deployed.
