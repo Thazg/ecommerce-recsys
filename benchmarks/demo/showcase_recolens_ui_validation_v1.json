@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "verification": "local-static-snapshot-explorer-v1",
+  "verified_at_utc": "2026-12-15T13:31:15.086439+00:00",
+  "scope": "RecoLens charcoal/mint presentation; local browser and source verification only",
+  "model_manifest_sha256": "84ddc7b2e34b92728164f60346e2115cdcc07415af72aed60859c78ffbb5aabe",
+  "export_content_sha256": "637d950491e6e016322cf21df93688ff0c1b7dd17516d4e21d03e33bbe5f206a",
+  "files_sha256_lf": {
+    "README.md": "ab873716a9cd69e76fafee0a774f43cfb5d30a06b8c0019e458b952903c23910",
+    "demo/app.js": "a3f7aa0e6215567168fa8032d0192ce2a4d0c78c566fb1ceab41bfa4d1801da8",
+    "demo/data/showcase_v1.json": "d8fba3b831f0eed97298d94f99409a6b8db543f0c1668d48822b1e314a2ff95a",
+    "demo/favicon.svg": "dc5b7128fe307a3e68cdb8c54694de82e40862fbefe9e226ffe459d8ee989daf",
+    "demo/index.html": "fe3f72cbe32f5ae1ead2f1b6fdd58b7981c7139e573e8b1059d42b1b1abe51f0",
+    "demo/schema.mjs": "3b28a53d41361c09d76fc471263b9a63ca136fa3edb5289c5f03ec802d7a82d8",
+    "demo/styles.css": "2828c156a08513334d4a936b95264c2f2d851d06aa976f9eb5162a23e4112770",
+    "demo/transport.mjs": "f75f768e2f5e301d1efc8d2fc15b75527a6f59a10ba72fb9a669b24ee545b43b",
+    "docs/ARCHITECTURE_CURRENT.md": "8b6d8fe276bfbfaf4368c2fad83b9176ba4d142582507b8881ea723d6de8e3aa",
+    "docs/DECISIONS.md": "cd5b2f3722c9f9eaebf1d4c1e9b2109b9ce24b5adcab162ca734715db717eeba",
+    "docs/DEPLOYMENT_DESIGN.md": "e58e2e674ae455894a7a8ea9aa7501cf7fd2aae3de129ebfefba774adf07be91",
+    "docs/PROJECT_STATUS.md": "dfb7328d07d09d8bafbb33c3ab7e9552fccfd0489533c1e140402cc58e51d8f0",
+    "docs/SNAPSHOT_EXPLORER.md": "530de663073f6ba06d7cb626ff1cec236f62c03da3b28589250652d89557e8c8",
+    "scripts/export_snapshot_demo.py": "82f769c22498fde17c59b4aed273da6656d0568efabd0da00c4bf58207a994ca",
+    "scripts/verify_snapshot_demo.py": "5bb37c72729ae72e470749aff491403a6d5decf3dbff76b707ea92ad91f4f9f9",
+    "tests/unit/test_snapshot_demo.py": "67d95277f46de5f15d80f8c21fa55e5b4ad59a32f4a12bc935e7a1a2950c37a3",
+    "tests/unit/test_snapshot_demo_verification.py": "a259c37186e05ae1896d7c4d5184389d93bdc129a0b263f962b8b023ffb0d8b9",
+    "tests/web/test_snapshot_demo.mjs": "44f076faa9fee6658d8e365a624f35f63a34af8056cac4e2d72a25183ccff989"
+  },
+  "source_byte_policy": "normalize CRLF to LF before SHA-256; canonical JSON content checked separately",
+  "predecessor": {
+    "path": "benchmarks/demo/showcase_presentation_validation_v1.json",
+    "sha256": "c3fa7276e8bc6addc5ad8d476dbbc710fda55ef863d2ccd4329f2a92b647471f"
+  },
+  "export_and_model_unchanged": true,
+  "model_reference_checks": "Inherited from byte-identical original export; no model fit, fresh sealed traces or quality evaluation",
+  "local_checks": {
+    "javascript": {
+      "command": "node --test --test-isolation=none tests/web/test_snapshot_demo.mjs tests/web/test_shopping_demo.mjs",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "89e692755a698306c24c1775671069abb6fe226b3d8adcc473acecb752d5cbd1"
+    },
+    "browser": {
+      "controls": [
+        {
+          "profile": "profile-01",
+          "order": "learned",
+          "k": 5,
+          "item_ids": [
+            "379739",
+            "148545",
+            "460034",
+            "385261",
+            "109474"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "379739"
+        },
+        {
+          "profile": "profile-01",
+          "order": "learned",
+          "k": 10,
+          "item_ids": [
+            "379739",
+            "148545",
+            "460034",
+            "385261",
+            "109474",
+            "294620",
+            "33243",
+            "453487",
+            "167060",
+            "428065"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "379739"
+        },
+        {
+          "profile": "profile-01",
+          "order": "learned",
+          "k": 20,
+          "item_ids": [
+            "379739",
+            "148545",
+            "460034",
+            "385261",
+            "109474",
+            "294620",
+            "33243",
+            "453487",
+            "167060",
+            "428065",
+            "365166",
+            "244756",
+            "47057",
+            "321667",
+            "98078",
+            "27159",
+            "107503",
+            "305177",
+            "27994",
+            "290749"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "379739"
+        },
+        {
+          "profile": "profile-01",
+          "order": "rrf",
+          "k": 5,
+          "item_ids": [
+            "257040",
+            "312728",
+            "315543",
+            "187946",
+            "247909"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-01",
+          "order": "rrf",
+          "k": 10,
+          "item_ids": [
+            "257040",
+            "312728",
+            "315543",
+            "187946",
+            "247909",
+            "12217",
+            "461686",
+            "384302",
+            "219512",
+            "869"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-01",
+          "order": "rrf",
+          "k": 20,
+          "item_ids": [
+            "257040",
+            "312728",
+            "315543",
+            "187946",
+            "247909",
+            "12217",
+            "461686",
+            "384302",
+            "219512",
+            "869",
+            "109618",
+            "320130",
+            "5411",
+            "231482",
+            "370653",
+            "441668",
+            "96924",
+            "7943",
+            "243355",
+            "190000"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-02",
+          "order": "learned",
+          "k": 5,
+          "item_ids": [
+            "41688",
+            "45487",
+            "181126",
+            "418849",
+            "386612"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "41688"
+        },
+        {
+          "profile": "profile-02",
+          "order": "learned",
+          "k": 10,
+          "item_ids": [
+            "41688",
+            "45487",
+            "181126",
+            "418849",
+            "386612",
+            "212756",
+            "25929",
+            "55466",
+            "459972",
+            "219361"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "41688"
+        },
+        {
+          "profile": "profile-02",
+          "order": "learned",
+          "k": 20,
+          "item_ids": [
+            "41688",
+            "45487",
+            "181126",
+            "418849",
+            "386612",
+            "212756",
+            "25929",
+            "55466",
+            "459972",
+            "219361",
+            "52275",
+            "128054",
+            "222714",
+            "446040",
+            "110826",
+            "326771",
+            "151341",
+            "402879",
+            "323559",
+            "377266"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "41688"
+        },
+        {
+          "profile": "profile-02",
+          "order": "rrf",
+          "k": 5,
+          "item_ids": [
+            "257040",
+            "441852",
+            "7943",
+            "29196",
+            "190000"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-02",
+          "order": "rrf",
+          "k": 10,
+          "item_ids": [
+            "257040",
+            "441852",
+            "7943",
+            "29196",
+            "190000",
+            "219512",
+            "441668",
+            "320130",
+            "96924",
+            "384302"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-02",
+          "order": "rrf",
+          "k": 20,
+          "item_ids": [
+            "257040",
+            "441852",
+            "7943",
+            "29196",
+            "190000",
+            "219512",
+            "441668",
+            "320130",
+            "96924",
+            "384302",
+            "187946",
+            "461686",
+            "65273",
+            "394678",
+            "438484",
+            "290999",
+            "231482",
+            "303715",
+            "5411",
+            "91755"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "257040"
+        },
+        {
+          "profile": "profile-03",
+          "order": "learned",
+          "k": 5,
+          "item_ids": [
+            "265338",
+            "396336",
+            "281812",
+            "48213",
+            "102891"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "265338"
+        },
+        {
+          "profile": "profile-03",
+          "order": "learned",
+          "k": 10,
+          "item_ids": [
+            "265338",
+            "396336",
+            "281812",
+            "48213",
+            "102891",
+            "323194",
+            "241782",
+            "98467",
+            "65889",
+            "227653"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "265338"
+        },
+        {
+          "profile": "profile-03",
+          "order": "learned",
+          "k": 20,
+          "item_ids": [
+            "265338",
+            "396336",
+            "281812",
+            "48213",
+            "102891",
+            "323194",
+            "241782",
+            "98467",
+            "65889",
+            "227653",
+            "333195",
+            "425374",
+            "269275",
+            "389216",
+            "29286",
+            "226089",
+            "305588",
+            "293666",
+            "344616",
+            "63682"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "265338"
+        },
+        {
+          "profile": "profile-03",
+          "order": "rrf",
+          "k": 5,
+          "item_ids": [
+            "247909",
+            "158666",
+            "133814",
+            "378637",
+            "102891"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "247909"
+        },
+        {
+          "profile": "profile-03",
+          "order": "rrf",
+          "k": 10,
+          "item_ids": [
+            "247909",
+            "158666",
+            "133814",
+            "378637",
+            "102891",
+            "68000",
+            "400946",
+            "29196",
+            "66752",
+            "111530"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "247909"
+        },
+        {
+          "profile": "profile-03",
+          "order": "rrf",
+          "k": 20,
+          "item_ids": [
+            "247909",
+            "158666",
+            "133814",
+            "378637",
+            "102891",
+            "68000",
+            "400946",
+            "29196",
+            "66752",
+            "111530",
+            "187946",
+            "461686",
+            "359491",
+            "323194",
+            "305588",
+            "310318",
+            "219512",
+            "233734",
+            "225778",
+            "368060"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "247909"
+        },
+        {
+          "profile": "profile-04",
+          "order": "learned",
+          "k": 5,
+          "item_ids": [
+            "310264",
+            "104815",
+            "130822",
+            "389477",
+            "229135"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "310264"
+        },
+        {
+          "profile": "profile-04",
+          "order": "learned",
+          "k": 10,
+          "item_ids": [
+            "310264",
+            "104815",
+            "130822",
+            "389477",
+            "229135",
+            "377454",
+            "101186",
+            "215009",
+            "191355",
+            "253388"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "310264"
+        },
+        {
+          "profile": "profile-04",
+          "order": "learned",
+          "k": 20,
+          "item_ids": [
+            "310264",
+            "104815",
+            "130822",
+            "389477",
+            "229135",
+            "377454",
+            "101186",
+            "215009",
+            "191355",
+            "253388",
+            "399825",
+            "315258",
+            "450889",
+            "385857",
+            "350964",
+            "145487",
+            "384985",
+            "289126",
+            "231317",
+            "334425"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "310264"
+        },
+        {
+          "profile": "profile-04",
+          "order": "rrf",
+          "k": 5,
+          "item_ids": [
+            "29100",
+            "187946",
+            "461686",
+            "219512",
+            "384302"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "29100"
+        },
+        {
+          "profile": "profile-04",
+          "order": "rrf",
+          "k": 10,
+          "item_ids": [
+            "29100",
+            "187946",
+            "461686",
+            "219512",
+            "384302",
+            "257040",
+            "320130",
+            "5411",
+            "370653",
+            "441668"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "29100"
+        },
+        {
+          "profile": "profile-04",
+          "order": "rrf",
+          "k": 20,
+          "item_ids": [
+            "29100",
+            "187946",
+            "461686",
+            "219512",
+            "384302",
+            "257040",
+            "320130",
+            "5411",
+            "370653",
+            "441668",
+            "96924",
+            "190000",
+            "234255",
+            "310264",
+            "65273",
+            "151444",
+            "9877",
+            "441852",
+            "111530",
+            "298009"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "29100"
+        },
+        {
+          "profile": "cold-start",
+          "order": "recent",
+          "k": 5,
+          "item_ids": [
+            "187946",
+            "461686",
+            "219512",
+            "320130",
+            "190000"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "187946"
+        },
+        {
+          "profile": "cold-start",
+          "order": "recent",
+          "k": 10,
+          "item_ids": [
+            "187946",
+            "461686",
+            "219512",
+            "320130",
+            "190000",
+            "384302",
+            "66752",
+            "162139",
+            "441852",
+            "65273"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "187946"
+        },
+        {
+          "profile": "cold-start",
+          "order": "recent",
+          "k": 20,
+          "item_ids": [
+            "187946",
+            "461686",
+            "219512",
+            "320130",
+            "190000",
+            "384302",
+            "66752",
+            "162139",
+            "441852",
+            "65273",
+            "248455",
+            "455183",
+            "441668",
+            "257040",
+            "215715",
+            "546",
+            "9877",
+            "234255",
+            "96924",
+            "151444"
+          ],
+          "passed": true,
+          "inspector_reset_to_first_item": "187946"
+        }
+      ],
+      "keyboard_source_inspection": {
+        "profile": "profile-01",
+        "order": "learned",
+        "k": 5,
+        "key": "Enter",
+        "rank": 3,
+        "item": "460034",
+        "sources": [
+          {
+            "source": "als",
+            "rank": 968
+          },
+          {
+            "source": "category_popularity",
+            "rank": 24
+          }
+        ],
+        "disclosure_expanded_and_inspector_updated": true
+      },
+      "first_visit_reset": {
+        "item": "187946",
+        "only_order": "recent",
+        "source": "recent_popularity",
+        "source_rank": 1,
+        "selected_rows": 1
+      },
+      "responsive": [
+        {
+          "viewport_width_css_px": 390,
+          "document_width_css_px": 375,
+          "horizontal_overflow": false
+        },
+        {
+          "viewport_width_css_px": 320,
+          "document_width_css_px": 305,
+          "horizontal_overflow": false
+        }
+      ],
+      "captured_console_warnings": 0,
+      "captured_console_errors": 0,
+      "viewport_override_reset": true,
+      "scope": "Local in-app Chromium browser; no full accessibility certification"
+    },
+    "ruff_check": true,
+    "ruff_format_check": true
+  },
+  "live_inference": false,
+  "cloud_deployed": false,
+  "deployment_eligible": false,
+  "content_sha256": "8d49cd7b3ebb10e30e90a7ec39f5fd8a35f8c4e195acefde3705edd6f522af95"
+}

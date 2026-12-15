@@ -128,6 +128,13 @@ are outside the verified release claims.
 
 ## Repeat documentation integrity
 
+The RecoLens charcoal/mint presentation has separate
+[local browser and source evidence](../benchmarks/demo/showcase_recolens_ui_validation_v1.json):
+all 27 profile/order/Top-K views, keyboard source inspection, narrow 320/390 px
+layouts and 25 passing JavaScript cases across both demos. Model data, inference
+code and RecoMe remain unchanged. These checks do not publish or verify a new
+hosted deployment; the older execution results above retain their original scope.
+
 The [dependency advisory assessment](../SECURITY.md#dependency-advisory-assessment)
 records ten open Dependabot alerts in the pinned Windows/Linux locks. It
 distinguishes the unaffected Python Arrow path from the remaining test/build
@@ -136,10 +143,10 @@ owner-only temporary parent; this mitigation does not upgrade the vulnerable
 package versions or certify a vulnerability-free environment.
 
 ```sh
-python -I -S scripts/verify_project_documentation.py --check benchmarks/release/project_documentation_ranking_badge_validation_v1.json
+python -I -S scripts/verify_project_documentation.py --check benchmarks/release/project_documentation_recolens_ui_validation_v1.json
 ```
 
-The [inventory](../benchmarks/release/documentation_inventory_ranking_badge_v1.json)
+The [inventory](../benchmarks/release/documentation_inventory_recolens_ui_v1.json)
 and completed receipt pin current documentation/source, released assets and
 independent historical evidence. The checker uses no network, executes no
 Markdown commands and fits or loads no model. It counts external links without
