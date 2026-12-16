@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Follow the path from candidate sources to a ranked list. RecoLens explores verified historical Retailrocket recommendation outputs.">
-  <meta name="theme-color" content="#101715">
+  <meta name="theme-color" content="#f2f5ef">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>RecoLens — Recommendation explorer</title>
@@ -59,37 +59,40 @@
     <section class="intro wrap" aria-labelledby="title">
       <div>
         <p class="eyebrow">Recommendation explorer</p>
-        <h1 id="title">See why<br>it <span>ranks.</span></h1>
-        <p class="lede">Follow the path from candidate sources to a ranked list. Explore the evidence behind a historical shopping profile.</p>
+        <h1 id="title">From candidates<br>to recommendations</h1>
+        <p class="lede">Inspect how retrieval and ranking shape a historical recommendation</p>
         <p class="scope-line"><span>Stored model outputs</span><span>5 historical examples</span><span>No live inference</span></p>
       </div>
       <figure class="pipeline">
-        <svg viewBox="0 0 560 256" role="img" aria-labelledby="pipeline-title pipeline-description">
+        <svg viewBox="0 0 620 240" role="img" aria-labelledby="pipeline-title pipeline-description">
           <title id="pipeline-title">The returning-user recommendation pipeline</title>
           <desc id="pipeline-description">ItemKNN, ALS, category popularity, recent popularity and global popularity are fused into a candidate pool, then reordered by learned ranking. First visits use recent popularity separately.</desc>
-          <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7" fill="#82b599"/></marker></defs>
+          <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7" fill="#718d7b"/></marker></defs>
           <g class="flow-line">
-            <path d="M132 28C195 28 196 128 269 128" marker-end="url(#arrow)"/>
-            <path d="M132 78C195 78 213 128 269 128"/>
-            <path d="M132 128H269"/>
-            <path d="M132 178C195 178 213 128 269 128"/>
-            <path d="M132 228C195 228 196 128 269 128"/>
-            <path d="M390 128H431" marker-end="url(#arrow)"/>
+            <path d="M130 24C212 24 212 120 299 120" marker-end="url(#arrow)"/>
+            <path d="M130 72C212 72 232 120 299 120"/>
+            <path d="M130 120H299"/>
+            <path d="M130 168C212 168 232 120 299 120"/>
+            <path d="M130 216C212 216 212 120 299 120"/>
+            <path d="M436 120H479" marker-end="url(#arrow)"/>
           </g>
           <g class="flow-node">
-            <rect x="1" y="10" width="131" height="36" rx="9"/><rect x="1" y="60" width="131" height="36" rx="9"/>
-            <rect x="1" y="110" width="131" height="36" rx="9"/><rect x="1" y="160" width="131" height="36" rx="9"/>
-            <rect x="1" y="210" width="131" height="36" rx="9"/><rect x="270" y="91" width="120" height="74" rx="10"/>
-            <rect class="flow-end" x="432" y="91" width="126" height="74" rx="10"/>
+            <rect class="flow-source" x="2" y="6" width="128" height="36" rx="8"/>
+            <rect class="flow-source" x="2" y="54" width="128" height="36" rx="8"/>
+            <rect class="flow-source" x="2" y="102" width="128" height="36" rx="8"/>
+            <rect class="flow-source" x="2" y="150" width="128" height="36" rx="8"/>
+            <rect class="flow-source" x="2" y="198" width="128" height="36" rx="8"/>
+            <rect x="300" y="88" width="136" height="64" rx="8"/>
+            <rect class="flow-end" x="480" y="88" width="138" height="64" rx="8"/>
           </g>
           <g>
-            <text x="66" y="33">ItemKNN</text><text x="66" y="83">ALS</text><text x="66" y="133">Category</text>
-            <text x="66" y="183">Recent</text><text x="66" y="233">Global</text>
-            <text x="330" y="123">Candidate<tspan x="330" dy="20">pool</tspan></text>
-            <text class="flow-end-text" x="495" y="123">Learned<tspan x="495" dy="20">ranking</tspan></text>
+            <text x="66" y="29">ItemKNN</text><text x="66" y="77">ALS</text><text x="66" y="125">Category</text>
+            <text x="66" y="173">Recent</text><text x="66" y="221">Global</text>
+            <text x="368" y="116">Candidate<tspan x="368" dy="20">pool</tspan></text>
+            <text class="flow-end-text" x="549" y="116">Learned<tspan x="549" dy="20">ranking</tspan></text>
           </g>
         </svg>
-        <figcaption>Warm route illustrated · First visits use recent popularity</figcaption>
+        <figcaption>Warm route · First visits use recent popularity</figcaption>
       </figure>
     </section>
 
@@ -104,7 +107,7 @@
         <div class="toolbar">
           <div class="control"><label for="profile">Example profile</label><select id="profile"></select></div>
           <div class="control"><label for="ordering">Ordering</label><select id="ordering"></select></div>
-          <div class="control"><label for="limit">Products shown</label><select id="limit"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select></div>
+          <div class="control"><label for="limit">Products shown</label><select id="limit"><option value="5" selected>Top 5</option><option value="10">Top 10</option><option value="20">Top 20</option></select></div>
         </div>
         <div class="workspace-grid">
           <aside class="profile-panel" aria-labelledby="profile-heading">
@@ -120,11 +123,10 @@
           <div class="results">
             <div class="results-heading"><h3 id="results-title">Recommendations</h3><span id="route"></span></div>
             <p id="result-status" class="sr-only" role="status" aria-atomic="true"></p>
-            <div class="list-heading" aria-hidden="true"><span>#</span><span>Item</span><span>Category</span><span class="retrieval-label">Pool rank</span><span></span></div>
+            <div class="list-heading" aria-hidden="true"><span>Rank</span><span>Item</span><span>Category</span><span class="retrieval-label">Pool rank</span><span></span></div>
             <ol id="products" class="products" aria-label="Ordered product recommendations"></ol>
           </div>
           <aside class="inspector" aria-labelledby="inspector-title">
-            <p class="panel-label">Follow the sources</p>
             <h3 id="inspector-title">Retrieval evidence</h3>
             <div id="inspection" aria-live="polite" aria-atomic="true">
               <p class="inspector-item"><span>Item</span><strong id="inspector-item"></strong></p>
@@ -140,7 +142,7 @@
     </section>
 
     <section id="method" class="method wrap" aria-labelledby="method-title">
-      <div class="method-heading"><h2 id="method-title">Retrieve. Combine. Rank.</h2><p class="eyebrow">One snapshot, step by step</p></div>
+      <div class="method-heading"><h2 id="method-title">Retrieve, combine, rank</h2></div>
       <div class="method-steps">
         <article><span class="step-number" aria-hidden="true">01</span><div><h3>Find eligible candidates</h3><p>ItemKNN, exact ALS, category popularity, recent popularity and global popularity retrieve unseen items for returning users.</p></div></article>
         <article><span class="step-number" aria-hidden="true">02</span><div><h3>Combine the sources</h3><p>Reciprocal rank fusion (RRF) merges source lists into a pool of up to 1,000 candidates, retaining source ranks for inspection.</p></div></article>
@@ -152,11 +154,13 @@
       <article><h3>Historical outputs, clear limits</h3><p>Controls browse stored outputs; they do not send inference requests. The separate rolling benchmark uses post-selection diagnostics on inspected folds 5–9, not blind validation. The model API runs locally; this showcase does not establish production readiness.</p></article>
     </section>
     <section class="lineage wrap" aria-labelledby="lineage-title">
-      <div class="lineage-heading"><h2 id="lineage-title">Traceable to the model.</h2><p>Every example retains its snapshot identity. No model weights, raw user IDs, future targets or credentials are delivered to this page.</p></div>
+      <div class="lineage-heading"><h2 id="lineage-title">Traceable to the model</h2><p>Every example retains its snapshot identity. No model weights, raw user IDs, future targets or credentials are delivered to this page.</p></div>
+      <div class="lineage-details">
       <dl><div><dt>Model version</dt><dd id="model-version">See example data</dd></div><div><dt>Training cutoff (UTC)</dt><dd id="cutoff">See example data</dd></div><div><dt>Manifest SHA-256</dt><dd id="manifest" class="hash">See example data</dd></div></dl>
       <a class="icon-link" href="data/showcase_v1.json" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download example data</a>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 Nguyen Tam Thang</span><span>RecoLens · A recommendation study</span><a href="#title">Back to top ↑</a></footer>
+  <footer class="wrap"><span>© 2026 Nguyen Tam Thang</span><span class="footer-description">RecoLens · A recommendation study</span><a href="#title">Back to top ↑</a></footer>
 </body>
 </html>
