@@ -83,7 +83,9 @@ ordinary HTTP connection metadata; no hosting privacy guarantee is inferred.
 
 The [redesigned presentation record](../benchmarks/demo/showcase_recolens_ui_validation_v1.json)
 pins the charcoal/mint interface, unchanged export and local browser checks.
-This source update does not publish a new Vercel deployment. The seven-file
+That record verifies the local interface only. The current
+[Git deployment policy](STATIC_DEMO_DEPLOYMENT.md#project-settings) publishes
+changes to `main` automatically; hosted checks remain separate. The seven-file
 static inventory, same-origin policy and anonymous profile contract remain
 unchanged. Native selectors, keyboard-operable source disclosures, visible focus
 indicators and a reduced-motion preference accompany the responsive layout.
