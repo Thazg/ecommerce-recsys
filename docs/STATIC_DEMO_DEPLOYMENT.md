@@ -10,8 +10,8 @@ records deployment identity, file hashes and the checks below.
 Subsequent releases receive separate verification records in the
 [demo evidence directory](../benchmarks/demo/).
 
-The current charcoal/mint RecoLens source has a separate
-[local presentation verification](../benchmarks/demo/showcase_recolens_ui_validation_v1.json).
+The current pale sage RecoLens source has a separate
+[local presentation verification](../benchmarks/demo/showcase_recolens_refinement_validation_v1.json).
 It preserves the same seven-file static inventory and model export. The Vercel
 project is connected to `Thazg/ecommerce-recsys`; pushes and merges to `main`
 now trigger production deployments. Other branches, including names containing

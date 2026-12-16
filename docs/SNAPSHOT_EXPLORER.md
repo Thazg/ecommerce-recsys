@@ -81,8 +81,16 @@ downloadable data. This digest detects inconsistent content; it is not a signatu
 against someone able to replace both page and data. A static host still observes
 ordinary HTTP connection metadata; no hosting privacy guarantee is inferred.
 
-The [redesigned presentation record](../benchmarks/demo/showcase_recolens_ui_validation_v1.json)
-pins the charcoal/mint interface, unchanged export and local browser checks.
+The [current presentation record](../benchmarks/demo/showcase_recolens_refinement_validation_v1.json)
+pins the pale sage interface, unchanged export and local browser checks.
+The initial view shows Top 5; Top 10 and Top 20 remain available. Neutral row
+selection uses a green marker, side panels use dividers, and the compact footer
+has 12 px vertical padding. All five retrieval sources and both downstream
+stages have visible 2 px diagram borders. The earlier
+[charcoal/mint record](../benchmarks/demo/showcase_recolens_ui_validation_v1.json)
+retains its original source identity. Presentation review followed
+[Damir Sokolovsky's interface guidelines](https://github.com/heydamir/unslop)
+(CC BY 4.0).
 That record verifies the local interface only. The current
 [Git deployment policy](STATIC_DEMO_DEPLOYMENT.md#project-settings) publishes
 changes to `main` automatically; hosted checks remain separate. The seven-file

@@ -50,7 +50,7 @@ function render() {
     const summary = element('summary', '');
     const expand = element('span', '+', 'expand');
     expand.setAttribute('aria-hidden', 'true');
-    summary.append(element('span', String(index + 1).padStart(2, '0'), 'rank'),
+    summary.append(element('span', String(index + 1), 'rank'),
       element('span', item.item_id, 'item-title'),
       element('span', item.category_id === null ? 'Unknown' : item.category_id, 'category'),
       element('span', String(item.retrieval_rank), 'retrieval-rank'), expand);
