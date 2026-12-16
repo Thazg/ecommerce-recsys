@@ -1,6 +1,6 @@
 # Current architecture
 
-**Updated:** 2026-10-26
+**Updated:** 2026-12-16
 **State:** offline pipeline, recommendation evaluation, hybrid candidate generation,
 exact Two-Tower retrieval, an ANN feasibility no-go and causal ranking
 data for development folds 1–4. A learned ranker, category-aware re-ranker
@@ -35,7 +35,8 @@ preview serves only `demo/`; Vercel hosts the same static output at
 [ecommerce-recsys.vercel.app](https://ecommerce-recsys.vercel.app/).
 The browser checks schema/content identity and switches stored outputs without
 calling the API. Root deployment configuration supplies security headers and
-disables automatic Git deployment. A CLI upload allowlist excludes all model,
+enables automatic Git deployment from `main` through the connected Vercel project.
+Other branches are excluded. A CLI upload allowlist excludes all model,
 data and source files outside the seven static assets. See the
 [hosting runbook](STATIC_DEMO_DEPLOYMENT.md). This is not a model server or a
 full-model cloud deployment adapter.

@@ -12,9 +12,11 @@ Subsequent releases receive separate verification records in the
 
 The current charcoal/mint RecoLens source has a separate
 [local presentation verification](../benchmarks/demo/showcase_recolens_ui_validation_v1.json).
-It preserves the same seven-file upload inventory and model export. A Git merge
-does not publish this redesign: automatic Git deployments remain disabled, and
-hosted verification still belongs to an explicit subsequent static deployment.
+It preserves the same seven-file static inventory and model export. The Vercel
+project is connected to `Thazg/ecommerce-recsys`; pushes and merges to `main`
+now trigger production deployments. Other branches, including names containing
+slashes, are excluded by the catch-all `**` rule. Hosted verification remains
+separate from local presentation evidence.
 
 The hosted application consists of seven frontend/data files. Recommendations
 are precomputed outputs from the unchanged model snapshot; no Python inference,
@@ -37,13 +39,22 @@ The root [configuration](../vercel.json) explicitly selects static output:
 | Install Command | Empty; dependency installation skipped |
 | Build Command | Empty; existing files served without building |
 | Output Directory | `demo` |
-| Automatic Git deployments | Disabled; publish reviewed deployments explicitly |
+| Connected Git repository | `Thazg/ecommerce-recsys` |
+| Production branch | `main` |
+| Automatic Git deployments | Enabled for `main`; disabled for every other branch |
 | Runtime environment variables | None required |
 
 The project root must contain `vercel.json`. Choosing `demo/` as the project root
 would bypass this root-level configuration, including its response headers.
 See [static configuration](https://vercel.com/docs/project-configuration/vercel-json)
-and [manual Git deployment policy](https://vercel.com/docs/project-configuration/git-configuration).
+and [Git deployment rules](https://vercel.com/docs/project-configuration/git-configuration).
+
+The `git.deploymentEnabled` map sets `**: false` and `main: true`.
+Vercel deploys when any matching rule is true, so the explicit production branch
+overrides the catch-all denial. Git deployments require the dashboard repository
+connection as well as this configuration. The production branch remains `main`.
+Merge only after the GitHub checks pass; the Git trigger itself does not wait
+for source CI. This change applies to the RecoLens project only.
 
 ## Delivery and headers
 
@@ -53,10 +64,10 @@ paths remain excluded, including private plans, raw data, model artifacts, sourc
 test reports and local Vercel project metadata. Keep `.vercel/` outside Git.
 See [Vercel ignore semantics](https://vercel.com/docs/deployments/vercel-ignore).
 
-CLI filtering does not prove that a Git integration cannot read repository
-source. Review provider permissions separately; grant access only to the intended
-repository when an integration is needed. Only `demo/` is configured as served
-output. This configuration does not make the source repository public.
+The CLI upload allowlist does not filter Git-provider source access. The existing
+Vercel GitHub integration can read the connected repository during a Git build;
+only `demo/` is configured as served output. No model bundle or private local
+files are committed. This configuration does not make the source repository public.
 
 Responses request a same-origin Content Security Policy, anti-framing,
 `nosniff`, no referrer, disabled camera/microphone/geolocation and cache
@@ -81,8 +92,9 @@ nested canaries. They also require the documentation inventory's released asset
 pins and public inventory to match. The original presentation/export and hosting
 receipts retain their original broader source identities; the
 [documentation gate](REPRODUCIBILITY.md#check-the-current-documentation) binds
-subsequent documentation changes. Git-based tests do not replace the Vercel CLI dry-run: the CLI
-must include exactly the seven demo files and `vercel.json` before publication.
+subsequent documentation changes. For a CLI publication, Git-based tests do not
+replace the Vercel CLI dry-run: the upload must include exactly the seven demo
+files and `vercel.json`. Git-triggered builds use the tracked repository instead.
 Directory exceptions omit trailing slashes so the reviewed CLI version includes
 the parent directories during traversal. No previous model/demo receipt is
 rewritten for hosting configuration changes.
@@ -119,9 +131,9 @@ readiness.
 
 1. Verify a successful source CI run and current presentation identity. Review the
    exact source revision, configuration, upload manifest and account/plan.
-2. Configure the project settings above, with no environment secrets or backend
-   services. Keep Git-triggered deployment disabled; publish only the reviewed
-   revision after operator approval.
+2. Confirm the connected repository and `main` production branch, with no
+   environment secrets or backend services. Merge the reviewed revision to
+   `main` after source CI passes, then observe the automatic Vercel deployment.
 3. Record the resulting HTTPS URL, deployment/release identity and source revision.
    Verify all seven hosted asset/data files against reviewed bytes and compare
    downloaded JSON content identity with the original export.

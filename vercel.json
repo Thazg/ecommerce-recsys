@@ -4,7 +4,7 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "demo",
-  "git": { "deploymentEnabled": false },
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "headers": [
     {
       "source": "/(.*)",

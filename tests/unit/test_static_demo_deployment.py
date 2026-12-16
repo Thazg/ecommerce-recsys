@@ -18,7 +18,7 @@ PUBLIC_FILES = {
 }
 
 
-def test_static_output_and_manual_deployment_scope():
+def test_static_output_and_main_only_automatic_deployment_scope():
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     assert set(config) == {
         "$schema",
@@ -32,8 +32,9 @@ def test_static_output_and_manual_deployment_scope():
     assert config["framework"] is None
     assert config["buildCommand"] == config["installCommand"] == ""
     assert config["outputDirectory"] == "demo"
-    assert config["git"] == {"deploymentEnabled": False}
-    assert config["git"]["deploymentEnabled"] is False
+    assert config["git"] == {"deploymentEnabled": {"**": False, "main": True}}
+    assert config["git"]["deploymentEnabled"]["**"] is False
+    assert config["git"]["deploymentEnabled"]["main"] is True
 
 
 def test_same_origin_security_headers_apply_to_all_static_paths():
